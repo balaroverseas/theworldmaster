@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Package | The World Master</title>
+<meta name="description" content="Holiday package details from The World Master, Surat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#2a3f5a;--navy-d:#1d2d44;--orange:#f26a21;--amber:#f7941d;--sky:#2fb0e6;--bg:#f3f7fb;--txt:#33415a;--mute:#6b778c;--hh:78px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',system-ui,sans-serif;color:var(--txt);background:var(--bg);line-height:1.65}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+.btn{display:inline-block;padding:13px 28px;border-radius:50px;font-weight:700;font-size:.95rem;border:0;cursor:pointer;transition:.25s;font-family:inherit;text-align:center}
+.btn-primary{background:linear-gradient(90deg,var(--orange),var(--amber));color:#fff;box-shadow:0 8px 20px rgba(242,106,33,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(242,106,33,.45)}
+.btn-outline{border:2px solid var(--navy);color:var(--navy);background:#fff}
+.btn-outline:hover{background:var(--navy);color:#fff}
+
+/* header */
+.topbar{background:var(--navy-d);color:#cdd7e5;font-size:.8rem;padding:8px 0}
+.topbar .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.07)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--hh)}
+.nav img{height:62px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+.nav ul a{font-weight:600;font-size:.9rem;color:var(--navy)}
+.nav ul a:not(.btn):hover{color:var(--orange)}
+.btn-sm{padding:9px 20px;font-size:.82rem}
+
+/* title band */
+.crumbs{font-size:.82rem;color:var(--mute);padding:18px 0 0}
+.crumbs a:hover{color:var(--orange)}
+.title-band{background:#fff;border-bottom:1px solid #e3eaf2;padding:18px 0 0}
+.title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:18px}
+.title-row h1{font-size:clamp(1.7rem,3.5vw,2.4rem);color:var(--navy);font-weight:800;line-height:1.15}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.meta span{background:#eaf6fd;color:#1b7fb0;font-weight:700;font-size:.8rem;padding:5px 14px;border-radius:30px}
+.meta span.o{background:#fff0e6;color:#c9500f}
+.price{text-align:right}
+.price small{display:block;color:var(--mute);font-size:.78rem;font-weight:600}
+.price b{font-size:2rem;font-weight:800;background:linear-gradient(90deg,var(--orange),var(--amber));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.price i{font-style:normal;color:var(--mute);font-size:.78rem}
+.tabs{position:sticky;top:var(--hh);z-index:40;background:#fff;border-bottom:1px solid #e3eaf2}
+.tabs .container{display:flex;gap:6px;overflow-x:auto}
+.tabs a{padding:15px 22px;font-weight:700;font-size:.85rem;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap;transition:.25s}
+.tabs a:hover{color:var(--navy)}
+.tabs a.on{color:var(--orange);border-bottom-color:var(--orange)}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;padding:32px 0 70px;align-items:start}
+.panel{background:#fff;border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(42,63,90,.07);margin-bottom:26px;scroll-margin-top:calc(var(--hh) + 70px)}
+.panel h2{font-size:1.45rem;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.panel h2:before{content:"";width:6px;height:26px;border-radius:4px;background:linear-gradient(180deg,var(--sky),var(--orange))}
+.panel h2 em{font-style:normal;color:var(--orange)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:10px;border-radius:22px;overflow:hidden;margin-bottom:26px;box-shadow:0 10px 30px rgba(42,63,90,.1)}
+.gallery .g{position:relative;background-color:#3d8fc0;background-size:cover;background-position:center;cursor:pointer;overflow:hidden;border:0}
+.gallery .g:first-child{grid-row:span 2}
+.gallery .g:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(20,32,50,.45));opacity:0;transition:.3s}
+.gallery .g:hover:after{opacity:1}
+.gallery .g span{position:absolute;inset:0;background:inherit;transition:transform .8s}
+.gallery .g:hover span{transform:scale(1.12)}
+.gallery .g b{position:absolute;z-index:2;inset:0;display:grid;place-items:center;background:rgba(29,45,68,.6);color:#fff;font-size:1.1rem}
+#lb{position:fixed;inset:0;z-index:300;background:rgba(10,18,30,.92);display:none;place-items:center;padding:20px}
+#lb.on{display:grid}
+#lb img{max-height:88vh;border-radius:14px}
+#lb button{position:absolute;top:18px;right:22px;background:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+
+
+.banner{position:relative;border-radius:22px;overflow:hidden;margin-bottom:26px;min-height:230px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 10px 30px rgba(42,63,90,.12)}
+.banner .big{position:absolute;right:28px;top:50%;transform:translateY(-50%);font-size:8.5rem;opacity:.9;filter:drop-shadow(0 10px 20px rgba(0,0,0,.25));animation:flt 5s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-58%)}}
+.banner .tx{position:relative;padding:26px 30px;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent);width:100%}
+.banner .tx b{display:block;font-size:1.3rem;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.banner .tx span{display:inline-block;margin:8px 8px 0 0;background:rgba(255,255,255,.22);padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:700}
+.banner.ph{background-size:cover!important;background-position:center!important;min-height:340px}.banner.ph .big{display:none}.banner.ph .tx{background:linear-gradient(0deg,rgba(10,18,30,.7),transparent)}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-10px 0 26px}.strip div{height:120px;border-radius:16px;background-size:cover;background-position:center;background-color:#dfe8f1}@media(max-width:700px){.banner.ph{min-height:230px}.strip div{height:80px}}
+.ov-p+.ov-p{margin-top:12px}
+@media(max-width:700px){.banner{min-height:190px}.banner .big{font-size:5.5rem;right:16px}}
+@media(prefers-reduced-motion:reduce){.banner .big{animation:none}}
+/* overview */
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.chip{border:1.5px solid #e6edf5;border-radius:18px;padding:18px 10px;text-align:center;transition:.3s}
+.chip:hover{border-color:var(--sky);transform:translateY(-4px);box-shadow:0 12px 26px rgba(47,176,230,.18)}
+.chip i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:16px;font-style:normal;font-size:1.5rem;background:linear-gradient(135deg,rgba(47,176,230,.18),rgba(247,148,29,.22))}
+.chip b{display:block;color:var(--navy);font-size:.9rem}
+.chip small{color:var(--mute);font-size:.75rem}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;list-style:none;margin-top:22px}
+.hl li{position:relative;padding-left:28px;font-size:.93rem}
+.hl li:before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--sky);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;margin-top:3px}
+
+/* itinerary */
+.exp{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--orange);background:#fff0e6;border:0;padding:7px 14px;border-radius:20px;cursor:pointer;font-family:inherit}
+.days{position:relative;display:grid;gap:14px}
+.days:before{content:"";position:absolute;left:25px;top:20px;bottom:20px;border-left:2px dashed #c9dbec}
+details.day{position:relative;background:#f7fafd;border:1.5px solid #e6edf5;border-radius:18px;transition:.3s}
+details.day[open]{background:#fff;border-color:var(--sky);box-shadow:0 12px 28px rgba(47,176,230,.14)}
+details.day summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:14px 18px}
+details.day summary::-webkit-details-marker{display:none}
+.dn{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;text-align:center;line-height:1.05;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--sky),#1b7fb0);box-shadow:0 6px 14px rgba(47,176,230,.4);z-index:1}
+.dn small{display:block;font-size:.55rem;letter-spacing:1px;opacity:.9}
+.dn b{font-size:1.15rem}
+details.day:nth-child(2n) .dn{background:linear-gradient(135deg,var(--orange),var(--amber));box-shadow:0 6px 14px rgba(242,106,33,.4)}
+details.day h3{font-size:1rem;color:var(--navy);flex:1}
+details.day summary:after{content:"＋";font-size:1.2rem;color:var(--orange);font-weight:700;transition:.3s}
+details.day[open] summary:after{content:"－"}
+.day-body{padding:0 20px 20px 86px;font-size:.93rem;color:var(--txt)}
+.day-body ul{margin-top:10px;list-style:none;display:flex;gap:8px;flex-wrap:wrap}
+.day-body li{font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:20px;background:#eaf6fd;color:#1b7fb0}
+.day-body li.s{background:#fff0e6;color:#c9500f}
+
+/* inclusions */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.two h3{font-size:1.05rem;margin-bottom:12px;color:var(--navy)}
+.list{list-style:none;display:grid;gap:10px}
+.list li{position:relative;padding-left:28px;font-size:.9rem}
+.list.in li:before{content:"✓";color:#fff;background:#2db37a}
+.list.ex li:before{content:"✕";color:#fff;background:#e5533d}
+.list li:before{position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;font-size:.65rem;font-weight:800;display:grid;place-items:center}
+
+/* policies */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 20px}
+.step{border-radius:18px;padding:20px 14px;text-align:center;background:linear-gradient(135deg,#eaf6fd,#fff);border:1.5px solid #d8ebf7}
+.step b{display:block;font-size:1.7rem;color:var(--orange);font-weight:800}
+.step span{font-size:.8rem;color:var(--mute);font-weight:600}
+.panel p.sm{font-size:.9rem;margin-bottom:10px}
+.note{display:inline-block;margin-top:6px;font-size:.75rem;background:#fff6e0;color:#9a6a00;padding:6px 12px;border-radius:10px;font-weight:600}
+
+/* enquiry */
+aside{position:sticky;top:calc(var(--hh) + 64px)}
+.enq{background:#fff;border-radius:24px;box-shadow:0 18px 44px rgba(42,63,90,.15);overflow:hidden;border-top:6px solid var(--orange)}
+.enq .dl{display:block;margin:20px 20px 0;padding:13px;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;text-align:center;cursor:pointer;border:0;width:calc(100% - 40px);font-family:inherit;font-size:.92rem;transition:.25s}
+.enq .dl:hover{background:var(--navy-d);transform:translateY(-2px)}
+.enq h3{text-align:center;color:var(--navy);font-size:1.2rem;margin:22px 20px 2px;line-height:1.3}
+.enq .sub{text-align:center;color:var(--mute);font-size:.78rem;margin:0 20px 16px}
+.enq form{padding:0 20px 22px;display:grid;gap:12px}
+.enq label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--mute)}
+.enq input,.enq select{width:100%;margin-top:5px;padding:12px 14px;border:1.5px solid #dfe6ef;border-radius:12px;font:inherit;font-size:.9rem;color:var(--navy);background:#fff}
+.enq input:focus,.enq select:focus{outline:0;border-color:var(--sky);box-shadow:0 0 0 3px rgba(47,176,230,.18)}
+.enq input[readonly]{background:#f3f7fb;font-weight:700}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{display:none;background:#e7f7ee;color:#1c7a45;padding:12px;border-radius:12px;font-weight:600;font-size:.85rem;text-align:center}
+.or{text-align:center;color:var(--mute);font-size:.75rem;font-weight:600}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border-radius:50px;background:#25d366;color:#fff;font-weight:700;font-size:.9rem}
+.wa-btn svg{width:22px;height:22px;fill:#fff}
+.wa-btn:hover{background:#1ebe5a}
+.assure{display:flex;justify-content:space-around;margin-top:16px;font-size:.72rem;color:var(--mute);font-weight:600;text-align:center}
+.assure span{display:block;font-size:1.3rem}
+
+/* footer */
+footer{background:var(--navy-d);color:#b9c6d8;padding:40px 0 0;margin-top:20px}
+.f{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:30px}
+footer img{height:70px;background:#fff;border-radius:14px;padding:6px;margin-bottom:10px}
+footer h4{color:#fff;margin-bottom:10px}
+footer li{list-style:none;font-size:.88rem;margin-bottom:6px}
+footer a:hover{color:var(--amber)}
+.copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding:16px;font-size:.8rem}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:linear-gradient(145deg,#4ee57f,#128c4a);display:grid;place-items:center;box-shadow:0 12px 28px rgba(18,140,74,.55)}
+.wa svg{width:34px;height:34px;fill:#fff}
+.mbar{display:none}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:1000px){
+ .layout{grid-template-columns:1fr}
+ aside{position:static;order:-1}
+ .gallery{grid-template-rows:170px 170px}
+ .chips{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ :root{--hh:64px}
+ .topbar .container span:last-child{display:none}
+ .nav ul{display:none}
+ .nav img{height:52px}
+ .price{text-align:left}
+ .gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 120px 120px}
+ .gallery .g:first-child{grid-column:span 2;grid-row:auto}
+ .panel{padding:22px 18px}
+ .hl,.two,.steps{grid-template-columns:1fr}
+ .day-body{padding:0 18px 18px 18px}
+ .days:before{display:none}
+ .wa{bottom:78px;width:52px;height:52px}
+ .wa svg{width:30px;height:30px}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;padding:10px 14px;gap:12px;align-items:center;box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+ .mbar div{flex:1;line-height:1.2}.mbar small{color:var(--mute);font-size:.7rem;display:block}.mbar b{font-size:1.15rem;color:var(--orange)}
+ .mbar .btn{padding:12px 22px}
+ body{padding-bottom:70px}
+}
+@media print{.topbar,header,.tabs,aside,.wa,.mbar,footer,.exp{display:none}.layout{grid-template-columns:1fr}details.day{border:1px solid #ccc}details.day>*{display:block}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="container"><span>📞 <a href="tel:+919586973697">+91 95869 73697</a> &nbsp;|&nbsp; ✉️ <a href="mailto:theworldmaster88@gmail.com">theworldmaster88@gmail.com</a></span><span>✈️ Air Tickets • Tours • Hotels • Passport • Visa • Forex</span></div></div>
+
+<header>
+  <div class="container nav">
+    <a href="index.html"><img src="logo-cropped.jpg" alt="The World Master"></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#destinations">Destinations</a></li>
+      <li><a href="index.html#packages">Packages</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="#enquire" class="btn btn-primary btn-sm">Enquire Now</a></li>
+    </ul>
+  </div>
+</header>
+
+
+<section class="title-band">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> › <a href="packages.html">Holiday Packages</a> › <span id="bc"></span></div>
+    <div class="title-row">
+      <div>
+        <h1 id="h1">Loading…</h1>
+        <div class="meta" id="meta"></div>
+      </div>
+      <div class="price"><small>Starting from</small><b id="price"></b> <i>per person</i></div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs"><div class="container">
+  <a href="#overview" class="on">Overview</a><a href="#itinerary">Itinerary</a><a href="#inclusions">Inclusions</a><a href="#policies">Policies</a>
+</div></nav>
+
+<main class="container layout">
+ <div>
+  <div class="banner reveal in" id="banner"><div class="big" id="bigE"></div><div class="tx"><b id="bt"></b><div id="btags"></div></div></div>
+  <div class="strip" id="strip"></div>
+
+  <section class="panel reveal" id="overview">
+    <h2><span id="o1"></span> <em>Overview</em></h2>
+    <p class="ov-p" id="ovp"></p>
+    <div class="chips" id="chips"></div>
+    <ul class="hl" id="hl"></ul>
+  </section>
+
+  <section class="panel reveal" id="itinerary">
+    <h2><span id="i1"></span> <em>Itinerary</em> <button class="exp" id="exp" type="button">Expand all</button></h2>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="panel reveal" id="inclusions">
+    <h2>Inclusions &amp; <em>Exclusions</em></h2>
+    <div class="two">
+      <div><h3>✅ What's included</h3><ul class="list in" id="inc"></ul></div>
+      <div><h3>❌ What's not included</h3>
+        <ul class="list ex">
+          <li>International or domestic flights, unless stated</li>
+          <li>Visa fees and passport charges</li>
+          <li>Meals and drinks, unless listed in the itinerary</li>
+          <li>GST / taxes where not mentioned</li>
+          <li>Entry fees for places not in the itinerary</li>
+          <li>Extra sightseeing, optional tours and activities</li>
+          <li>Travel insurance, tips, laundry and personal expenses</li>
+          <li>Extra costs from weather, road blocks or flight changes</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section class="panel reveal" id="policies">
+    <h2>Payment &amp; <em>Policies</em></h2>
+    <p class="sm"><b>Booking payment schedule</b> – the share of the total package cost to be paid depends on how early you book:</p>
+    <div class="steps">
+      <div class="step"><b>25%</b><span>30 days or more before departure</span></div>
+      <div class="step"><b>50%</b><span>29 – 20 days before departure</span></div>
+      <div class="step"><b>100%</b><span>19 days or less before departure</span></div>
+    </div>
+    <p class="sm"><b>Cancellation:</b> You can cancel at any time by sending a written request or email from the person who made the booking. Cancellation charges follow the schedule shared with you at the time of booking.</p>
+    <p class="sm"><b>Changes by us:</b> If a change in the plan becomes necessary we will tell you as early as possible and offer a suitable alternative.</p>
+    <span class="note">⚠ Demo terms and prices – update with The World Master's final rates &amp; policy</span>
+  </section>
+ </div>
+
+ <aside id="enquire">
+  <div class="enq reveal">
+    <button class="dl" type="button" onclick="window.print()">⬇ Download Itinerary</button>
+    <h3>Want to go for a memorable holiday?</h3>
+    <p class="sub" id="sub">Share your details and get the best deal</p>
+    <form id="f" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.querySelector('button[type=submit]').disabled=true">
+      <div><label>Package</label><input id="dest" readonly></div>
+      <div><label>Your name</label><input required placeholder="Full name"></div>
+      <div class="row2">
+        <div><label>Phone</label><input required type="tel" placeholder="Mobile number"></div>
+        <div><label>Travellers</label><select><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+      </div>
+      <div><label>City of departure</label><input required placeholder="e.g. Surat"></div>
+      <div><label>Date of departure</label><input required type="date"></div>
+      <button class="btn btn-primary" type="submit">Get Best Deal</button>
+      <div class="ok">✅ Thank you! (Demo form – our team will call you shortly.)</div>
+      <div class="or">— or —</div>
+      <a class="wa-btn" id="wab" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 32 32"><path d="M16.04 3C8.84 3 3 8.8 3 15.95c0 2.28.6 4.5 1.74 6.46L3 29l6.77-1.7a13.1 13.1 0 0 0 6.27 1.6C23.2 28.9 29 23.1 29 15.95 29 8.8 23.2 3 16.04 3Zm0 23.7c-1.95 0-3.86-.52-5.53-1.5l-.4-.23-4.02 1 1.07-3.9-.26-.4a10.6 10.6 0 0 1-1.63-5.7c0-5.86 4.8-10.63 10.7-10.63 5.9 0 10.7 4.77 10.7 10.63s-4.8 10.73-10.63 10.73Zm5.9-7.97c-.32-.16-1.9-.93-2.2-1.04-.3-.1-.5-.16-.72.16-.22.32-.83 1.04-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.58-1.6-.95-.84-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.09-1.12 2.66s1.15 3.08 1.3 3.3c.16.21 2.25 3.43 5.45 4.81.76.33 1.35.52 1.82.67.76.24 1.46.2 2.01.12.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37Z"/></svg> Chat on WhatsApp</a>
+    </form>
+    <div class="assure" style="padding:0 20px 20px"><div><span>💰</span>Best price</div><div><span>🎧</span>24/7 support</div><div><span>🛡️</span>Trusted agency</div></div>
+  </div>
+ </aside>
+</main>
+
+<footer>
+  <div class="container f">
+    <div><img src="logo-cropped.jpg" alt="The World Master"><p style="font-size:.88rem;max-width:300px">Life is journey, not a destination.</p></div>
+    <div><h4>Contact</h4><ul><li>📞 <a href="tel:+919586973697">+91 95869 73697</a></li><li>✉️ <a href="mailto:theworldmaster88@gmail.com">theworldmaster88@gmail.com</a></li><li>🌐 theworldmaster.in</li><li>📍 228, 2nd Floor, Royal Square, Nr. Indian Petrol Pump, VIP Circle, Surat – 394105</li></ul></div>
+  </div>
+  <div class="copy">© 2026 The World Master®. All rights reserved. • Demo website</div>
+</footer>
+
+<a class="wa" href="https://wa.me/919586973697" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16.04 3C8.84 3 3 8.8 3 15.95c0 2.28.6 4.5 1.74 6.46L3 29l6.77-1.7a13.1 13.1 0 0 0 6.27 1.6C23.2 28.9 29 23.1 29 15.95 29 8.8 23.2 3 16.04 3Zm0 23.7c-1.95 0-3.86-.52-5.53-1.5l-.4-.23-4.02 1 1.07-3.9-.26-.4a10.6 10.6 0 0 1-1.63-5.7c0-5.86 4.8-10.63 10.7-10.63 5.9 0 10.7 4.77 10.7 10.63s-4.8 10.73-10.63 10.73Zm5.9-7.97c-.32-.16-1.9-.93-2.2-1.04-.3-.1-.5-.16-.72.16-.22.32-.83 1.04-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.58-1.6-.95-.84-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.09-1.12 2.66s1.15 3.08 1.3 3.3c.16.21 2.25 3.43 5.45 4.81.76.33 1.35.52 1.82.67.76.24 1.46.2 2.01.12.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37Z"/></svg></a>
+<div class="mbar"><div><small>Starting from</small><b id="mp"></b></div><a href="#enquire" class="btn btn-primary">Enquire Now</a></div>
+
+
+
+<script src="data/photos.js"></script><script src="data/packages-1.js"></script><script src="data/packages-2.js"></script><script src="data/packages-3.js"></script><script src="data/packages-4.js"></script><script src="data/packages-5.js"></script>
+<script>
+const id=new URLSearchParams(location.search).get('id');
+const P=(window.PKG||[]).find(x=>x.id===id);
+const $=x=>document.getElementById(x);
+if(!P){location.replace('packages.html')}else{
+ const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const inr=n=>'₹'+n.toLocaleString('en-IN');
+ const dn=P.d+' Days / '+P.nt+' Nights';
+ document.title=P.n+' – '+dn+' | The World Master';
+ $('bc').textContent=P.n;$('h1').textContent=P.n;
+ $('meta').innerHTML='<span>🗓 '+dn+'</span><span>📍 '+E(P.c)+'</span>'+P.t.map((t,i)=>'<span'+(i==0?' class="o"':'')+'>'+E(t)+'</span>').join('');
+ $('price').textContent=inr(P.p);$('mp').textContent=inr(P.p);
+ const g=P.g.split(',');$('banner').style.background='linear-gradient(135deg,'+g[0]+','+g[1]+')';
+ $('bigE').textContent=P.e;const h=PH(P.id,0,1400);if(h){const b=$('banner');b.classList.add('ph');b.style.background='linear-gradient(135deg,'+g[0]+','+g[1]+')';b.style.backgroundImage="url('"+h+"')";const th=[1,2,3].filter(i=>PH(P.id,i));$('strip').innerHTML=th.map(i=>`<div style="background-image:url('${PH(P.id,i,600)}')"></div>`).join('');if(!th.length)$('strip').remove()}else $('strip').remove();$('bt').textContent=P.n;$('btags').innerHTML='<span>'+dn+'</span>'+P.t.map(t=>'<span>'+E(t)+'</span>').join('');
+ $('o1').textContent=P.n;$('i1').textContent=P.n;
+ $('ovp').textContent=P.ov;
+ $('chips').innerHTML=[['🏨','Hotel',P.nt+' nights stay'],['🗺️','Sightseeing',P.it.length+' days plan'],['🚐','Transfers','As per itinerary'],['🎯','Activities',P.t[0]]].map(c=>'<div class="chip"><i>'+c[0]+'</i><b>'+c[1]+'</b><small>'+E(c[2])+'</small></div>').join('');
+ $('hl').innerHTML=P.hl.map(h=>'<li>'+E(h)+'</li>').join('');
+ $('days').innerHTML=P.it.map((d,i)=>'<details class="day"'+(i==0?' open':'')+'><summary><span class="dn"><small>DAY</small><b>'+(i+1)+'</b></span><h3>'+E(d[0])+'</h3></summary><div class="day-body">'+E(d[1])+'</div></details>').join('');
+ $('inc').innerHTML=P.inc.map(h=>'<li>'+E(h)+'</li>').join('');
+ $('dest').value=P.n+' – '+P.d+'D / '+P.nt+'N';
+ $('sub').textContent='Share your details and get the best '+P.n+' deal';
+ $('wab').href='https://wa.me/919586973697?text='+encodeURIComponent('Hi The World Master, I want details for the '+P.n+' '+P.d+'D/'+P.nt+'N package.');
+ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+ const tabs=[...document.querySelectorAll('.tabs a')],secs=tabs.map(a=>document.querySelector(a.getAttribute('href')));
+ addEventListener('scroll',()=>{const y=scrollY+170;let k=0;secs.forEach((s,i)=>{if(s.offsetTop<=y)k=i});tabs.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
+ const exp=$('exp'),days=[...document.querySelectorAll('details.day')];
+ exp.onclick=()=>{const open=days.some(d=>!d.open);days.forEach(d=>d.open=open);exp.textContent=open?'Collapse all':'Expand all'};
+}
+</script>
+</body>
+</html>
