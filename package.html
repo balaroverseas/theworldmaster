@@ -194,6 +194,22 @@ footer a:hover{color:var(--amber)}
  body{padding-bottom:70px}
 }
 @media print{.topbar,header,.tabs,aside,.wa,.mbar,footer,.exp{display:none}.layout{grid-template-columns:1fr}details.day{border:1px solid #ccc}details.day>*{display:block}}
+
+.print-head,.print-foot{display:none}
+@media print{
+ @page{margin:14mm}
+ body{background:#fff}
+ .print-head{display:flex;align-items:center;gap:18px;border-bottom:3px solid #f26a21;padding-bottom:12px;margin-bottom:16px}
+ .print-head img{height:84px;width:auto}
+ .print-head b{display:block;font-size:20px;color:#2a3f5a}
+ .print-head span{display:block;font-size:11px;color:#444;line-height:1.5}
+ .print-foot{display:block;margin-top:18px;padding-top:10px;border-top:1px solid #ccc;text-align:center;font-size:11px;color:#555}
+ .banner,.strip,.gallery,.exp,.reveal{opacity:1!important;transform:none!important}
+ .panel,.title-band{box-shadow:none;break-inside:avoid-page}
+ .title-band{border:0}
+ .layout{padding:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -214,6 +230,7 @@ footer a:hover{color:var(--amber)}
 </header>
 
 
+<div class="print-head"><img src="logo-cropped.jpg" alt="The World Master"><div><b>The World Master</b><span>Life is journey, not a destination</span><span>+91 95869 73697 • theworldmaster88@gmail.com • theworldmaster.in</span><span>228, 2nd Floor, Royal Square, Nr. Indian Petrol Pump, VIP Circle, Surat – 394105</span></div></div>
 <section class="title-band">
   <div class="container">
     <div class="crumbs"><a href="index.html">Home</a> › <a href="packages.html">Holiday Packages</a> › <span id="bc"></span></div>
@@ -304,6 +321,7 @@ footer a:hover{color:var(--amber)}
  </aside>
 </main>
 
+<div class="print-foot">Thank you for choosing The World Master • Call / WhatsApp +91 95869 73697 • theworldmaster88@gmail.com • Prices and terms are subject to confirmation at the time of booking.</div>
 <footer>
   <div class="container f">
     <div><img src="logo-cropped.jpg" alt="The World Master"><p style="font-size:.88rem;max-width:300px">Life is journey, not a destination.</p></div>
