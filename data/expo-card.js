@@ -15,6 +15,8 @@
   'Building & Environment':['#4f7d3a','<path d="M3 21h18M5 21V5l8-2v18M13 9l6 2v10M8 8h2M8 12h2M8 16h2M16 14h0M16 17h0"/>'],
   'Other':['#2a3f5a','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>']
  };
+ /* industry -> illustration in expo-art/ */
+ const ART={'Machinery & Industrial':'machinery','Electronics & Tech':'electronics','Home & Furniture':'home','Fashion & Textile':'fashion','Jewellery':'jewellery','Food & Hospitality':'food','Health & Beauty':'health','Auto & Transport':'auto','Printing & Packaging':'packaging','Gifts, Toys & Stationery':'gifts','Building & Environment':'building','Other':'other'};
  const day=d=>new Date(d+'T00:00:00'),today=()=>{const n=new Date();n.setHours(0,0,0,0);return n};
  const f=(d,o)=>day(d).toLocaleDateString('en-GB',o);
  const esc=s=>s.replace(/&/g,'&amp;');
@@ -23,8 +25,8 @@
   upcoming:()=>EXPOLIST.filter(x=>day(x[3])>=today()),
   month:m=>f(m+'-01',{month:'long',year:'numeric'}),
   card:x=>{const [,name,s,e,city,cat]=x,[col,icon]=K[cat]||K.Other,n=Math.round((day(s)-today())/864e5);
-   return '<article class="xc" style="--c:'+col+'"><div class="xd"><b>'+f(s,{day:'numeric'})+'</b><span>'+f(s,{month:'short'})+'</span><small>'+f(s,{year:'numeric'})+'</small></div>'+
-    '<div class="xb"><h3>'+esc(name)+'</h3><p>'+dates(s,e)+' • '+city+'</p><div class="xt"><span class="xk"><svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>'+esc(cat)+'</span><span class="xs'+(n<=0?' now':'')+'">'+(n<=0?'On now':n===1?'Tomorrow':'In '+n+' days')+'</span></div></div>'+
+   return '<article class="xc" style="--c:'+col+'"><div class="xd"><img src="expo-art/'+(ART[cat]||'other')+'.svg" alt="" loading="lazy" width="400" height="240"><span class="xdate"><b>'+f(s,{day:'numeric'})+'</b><i>'+f(s,{month:'short'})+'</i><small>'+f(s,{year:'numeric'})+'</small></span></div>'+
+         '<div class="xb"><h3>'+esc(name)+'</h3><p>'+dates(s,e)+' • '+city+'</p><div class="xt"><span class="xk"><svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>'+esc(cat)+'</span><span class="xs'+(n<=0?' now':'')+'">'+(n<=0?'On now':n===1?'Tomorrow':'In '+n+' days')+'</span></div></div>'+
     '<button type="button" class="xr" data-expo="'+esc(name+' ('+dates(s,e)+', '+city+')').replace(/"/g,'&quot;')+'">Register</button></article>'}
  };
 })();
