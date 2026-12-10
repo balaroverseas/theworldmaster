@@ -608,6 +608,26 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
 .vz-chips a{background:#fff;border:1.5px solid #dbe6f1;padding:9px 18px;border-radius:30px;font-weight:700;font-size:.88rem;color:var(--navy);transition:.25s}
 .vz-chips a:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-3px)}
 @media(max-width:520px){.vz-form{flex-direction:column;border-radius:24px}.vz-sec{padding:50px 0}}
+
+/* flight enquiry */
+.fl-sec{padding:70px 0;background:#fff}
+.fl-card{max-width:860px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(42,63,90,.18);background:#fff}
+.fl-top{background:var(--navy);color:#fff;padding:20px 26px}
+.fl-top b{display:block;font-size:1.3rem}
+.fl-top span{font-size:.88rem;color:#ffd7b0}
+.fl-form{padding:22px 26px 26px}
+.fl-type{display:flex;gap:22px;margin-bottom:16px;font-weight:700;font-size:.9rem;color:var(--navy)}
+.fl-type input{accent-color:var(--orange)}
+.fl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fl-grid label{display:block;font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.fl-grid input,.fl-grid select{width:100%;box-sizing:border-box;height:44px;padding:0 12px;border:1.5px solid #dbe6f1;border-radius:10px;font:inherit;font-size:.92rem;color:var(--navy);background:#fff;outline:0}
+.fl-grid input:focus,.fl-grid select:focus{border-color:var(--orange)}
+.fl-form .btn{width:100%;margin-top:18px}
+@media(max-width:800px){.fl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.fl-grid{grid-template-columns:1fr}.fl-sec{padding:50px 0}.fl-form{padding:18px}}
+.nav ul a{white-space:nowrap}
+@media(min-width:701px) and (max-width:1100px){.nav ul{gap:13px}.nav ul a{font-size:.8rem}.nav ul a.btn{padding:9px 14px}}
+@media(min-width:701px) and (max-width:860px){.nav img{height:52px}.nav ul{gap:9px}.nav ul a{font-size:.72rem}.nav ul a.btn{padding:8px 10px}}
 </style>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -629,6 +649,7 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
     <li><a href="#home">Home</a></li>
     <li><a href="#destinations">Destinations</a></li>
     <li><a href="#packages">Packages</a></li>
+    <li><a href="#flights">Flights</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#visa">Visa</a></li>
     <li><a href="#why">Why Us</a></li>
@@ -761,6 +782,40 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
   <div style="text-align:center;margin-top:26px" class="reveal"><a href="visa.html" class="btn btn-primary">View all countries →</a></div>
 </div></section>
 
+<section class="fl-sec" id="flights"><div class="container">
+  <div class="head reveal"><span class="tag">Air Tickets</span><h2 class="title">Book your flight</h2><p>Share your travel details and our team will send you the best fare on WhatsApp.</p></div>
+  <div class="fl-card reveal">
+    <div class="fl-top"><b>✈️ Flight fare enquiry</b><span>Domestic &amp; international air tickets</span></div>
+    <form class="fl-form" id="flForm">
+      <div class="fl-type"><label><input type="radio" name="trip" value="One way" checked> One way</label><label><input type="radio" name="trip" value="Round trip"> Round trip</label></div>
+      <div class="fl-grid">
+        <div><label for="fl-from">From</label><input id="fl-from" value="Surat (STV)" required></div>
+        <div><label for="fl-to">To</label><input id="fl-to" placeholder="Dubai (DXB)" required></div>
+        <div><label for="fl-dep">Departure</label><input id="fl-dep" type="date" required></div>
+        <div><label for="fl-ret">Return</label><input id="fl-ret" type="date" disabled></div>
+        <div><label for="fl-pax">Passengers</label><select id="fl-pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select></div>
+        <div><label for="fl-class">Class</label><select id="fl-class"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select></div>
+        <div><label for="fl-name">Your name</label><input id="fl-name" autocomplete="name" required></div>
+        <div><label for="fl-tel">Mobile</label><input id="fl-tel" type="tel" autocomplete="tel" pattern="[0-9+ \-]{10,15}" title="10 digit mobile number" required></div>
+      </div>
+      <button type="submit" class="btn btn-primary">Get fare on WhatsApp</button>
+    </form>
+  </div>
+</div></section>
+<script>
+(function(){
+ const f=document.getElementById('flForm'),v=id=>document.getElementById('fl-'+id).value.trim();
+ const dep=document.getElementById('fl-dep'),ret=document.getElementById('fl-ret'),now=new Date();
+ dep.min=ret.min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ const sync=()=>{const rt=f.trip.value==='Round trip';ret.disabled=!rt;ret.required=rt;ret.min=dep.value||dep.min;if(!rt)ret.value=''};
+ f.addEventListener('change',sync);
+ f.addEventListener('submit',e=>{e.preventDefault();
+  const msg='Hi The World Master, I need a flight fare.\n'+f.trip.value+': '+v('from')+' → '+v('to')+'\nDeparture: '+v('dep')+(v('ret')?'\nReturn: '+v('ret'):'')+'\nPassengers: '+v('pax')+' | Class: '+v('class')+'\nName: '+v('name')+'\nMobile: '+v('tel');
+  window.open('https://wa.me/919586973697?text='+encodeURIComponent(msg),'_blank','noopener');
+ });
+})();
+</script>
+
 <section class="fx-sec" id="forex"><div class="fx-bg" aria-hidden="true"><span style="left:4%;animation-delay:-0s;font-size:26px;animation-duration:11s">$</span><span style="left:14%;animation-delay:-3s;font-size:20px;animation-duration:13s">€</span><span style="left:24%;animation-delay:-6s;font-size:34px;animation-duration:15s">$</span><span style="left:8%;animation-delay:-9s;font-size:22px;animation-duration:12s">£</span><span style="left:88%;animation-delay:-1s;font-size:30px;animation-duration:12s">$</span><span style="left:78%;animation-delay:-4s;font-size:20px;animation-duration:14s">¥</span><span style="left:94%;animation-delay:-7s;font-size:24px;animation-duration:16s">$</span><span style="left:68%;animation-delay:-10s;font-size:28px;animation-duration:13s">€</span><span style="left:50%;animation-delay:-12s;font-size:18px;animation-duration:17s">$</span><span style="left:38%;animation-delay:-2s;font-size:22px;animation-duration:14s">£</span><div class="fx-coin">$</div></div><div class="container">
   <div class="head reveal"><span class="tag">Forex Exchange</span><h2 class="title">Today's forex rates</h2><p>Check the rate for your trip and get the currency from us.</p></div>
   <div class="fx-wrap">
@@ -772,7 +827,7 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
     <div class="fx-calc reveal">
       <h3>Forex calculator</h3>
       <p>How much ₹ do you need for your foreign currency?</p>
-      <label for="fxAmt">I need</label><input id="fxAmt" type="number" min="1" value="1000">
+      <label for="fxAmt">I need</label><input id="fxAmt" type="number" min="1" value="1">
       <label for="fxCur">Currency</label><select id="fxCur"></select>
       <div class="fx-out"><small>You pay approximately</small><b id="fxRes">–</b></div>
       <a class="btn btn-primary" id="fxWa" target="_blank" rel="noopener" href="https://wa.me/919586973697">Get this on WhatsApp</a>
