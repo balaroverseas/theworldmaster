@@ -669,6 +669,16 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
 .nav ul a{white-space:nowrap}
 @media(min-width:701px) and (max-width:1100px){.nav ul{gap:13px}.nav ul a{font-size:.8rem}.nav ul a.btn{padding:9px 14px}}
 @media(min-width:701px) and (max-width:860px){.nav img{height:52px}.nav ul{gap:9px}.nav ul a{font-size:.72rem}.nav ul a.btn{padding:8px 10px}}
+/* mobile: keep every form field inside the screen */
+input,select,textarea{min-width:0;max-width:100%}
+form>*,.row2>*,aside,.enq-wrap>*,.layout>*{min-width:0}
+@media(max-width:1000px){.layout,.enq-wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .enq form,.row2{grid-template-columns:minmax(0,1fr)}
+ input,select,textarea{font-size:16px!important}
+ input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:44px;text-align:left}
+}
+@media(max-width:700px){.enq,.search form{grid-template-columns:minmax(0,1fr)}.enq{padding:24px 18px}.search form{padding:20px 16px}}
 </style>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
