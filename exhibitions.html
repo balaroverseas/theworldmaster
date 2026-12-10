@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China &amp; Hong Kong Exhibitions | The World Master</title>
+<meta name="description" content="Upcoming trade fairs in China and Hong Kong. Visa, flights and hotel arranged by The World Master, Surat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#2a3f5a;--navy-d:#1d2d44;--orange:#f26a21;--amber:#f7941d;--mute:#6b778c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',system-ui,sans-serif;color:#33415a;background:#f3f7fb;line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+.topbar{background:var(--navy-d);color:#cdd7e5;font-size:.8rem;padding:8px 0}
+.topbar .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.07)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:78px}
+.nav img{height:62px}
+.nav ul{display:flex;gap:24px;list-style:none;align-items:center;font-weight:600;font-size:.9rem;color:var(--navy)}
+.nav ul a:hover{color:var(--orange)}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy-d));color:#fff;padding:42px 0;text-align:center}
+.hero h1{font-size:clamp(1.6rem,4vw,2.5rem);font-weight:800;line-height:1.2}
+.hero p{opacity:.85;margin-top:8px;font-size:.95rem}
+.bar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:24px 0 12px}
+.bar input,.bar select{width:100%;min-width:0;height:46px;padding:0 16px;border:1.5px solid #d5e0ec;border-radius:30px;font:inherit;font-size:16px;color:var(--navy);background:#fff;outline:0}
+.bar input:focus,.bar select:focus{border-color:var(--orange)}
+.months{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.months button{flex:none;border:1.5px solid #d5e0ec;background:#fff;color:var(--navy);padding:8px 18px;border-radius:30px;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}
+.months button.on{background:linear-gradient(90deg,var(--orange),var(--amber));color:#fff;border-color:transparent}
+.count{font-size:.82rem;color:var(--mute);font-weight:600;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding-bottom:24px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(42,63,90,.1);display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:translateY(-5px)}
+.card .ph{border:0;padding:0;background:#fff;cursor:zoom-in;position:relative;aspect-ratio:4/5;width:100%}
+.card .ph img{width:100%;height:100%;object-fit:contain}
+.card .st{position:absolute;left:10px;top:10px;font-size:.7rem;font-weight:800;background:var(--navy);color:#fff;border-radius:20px;padding:3px 10px}
+.card .st.now{background:#14803c}
+.card .bd{padding:12px 14px 16px;display:flex;flex-direction:column;gap:3px;flex:1;border-top:1px solid #edf2f8}
+.card h2{font-size:.95rem;color:var(--navy);line-height:1.3}
+.card b{font-size:.82rem;color:var(--orange)}
+.card small{font-size:.76rem;color:var(--mute);font-weight:600}
+.btn{display:block;text-align:center;margin-top:auto;padding:10px;border-radius:30px;background:linear-gradient(90deg,var(--orange),var(--amber));color:#fff;font-weight:700;font-size:.85rem}
+.card .btn{margin-top:auto}
+.card small:last-of-type{margin-bottom:10px}
+.note{text-align:center;font-size:.8rem;color:var(--mute);padding:6px 0 50px}
+.none{text-align:center;padding:50px;color:var(--mute)}
+dialog{margin:auto;border:0;border-radius:16px;padding:12px;width:min(560px,94vw);max-height:94vh;overflow:auto}
+dialog::backdrop{background:rgba(10,18,30,.85)}
+dialog img{width:100%;border-radius:10px}
+dialog .btn{margin-top:10px}
+dialog .x{position:sticky;top:0;float:right;z-index:2;width:38px;height:38px;margin-bottom:-38px;border:0;border-radius:50%;background:var(--navy);color:#fff;font-size:1.2rem;cursor:pointer}
+footer{background:var(--navy-d);color:#b9c6d8;padding:34px 0 0;font-size:.88rem}
+.f{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:26px}
+footer img{height:70px;background:#fff;border-radius:14px;padding:6px;margin-bottom:10px}
+footer h4{color:#fff;margin-bottom:8px}
+.copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding:16px;font-size:.8rem}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:linear-gradient(145deg,#4ee57f,#128c4a);display:grid;place-items:center;box-shadow:0 12px 28px rgba(18,140,74,.55)}
+.wa svg{width:32px;height:32px;fill:#fff}
+@media(max-width:700px){
+ .topbar .container span:last-child{display:none}
+ .nav{height:64px}.nav img{height:50px}.nav ul{gap:14px;font-size:.8rem}.nav ul .hm{display:none}
+ .bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar input{grid-column:1/-1}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card .bd{padding:10px}.card h2{font-size:.82rem}.card b{font-size:.74rem}.btn{font-size:.76rem}
+}
+@media(max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2a3f5a">
+</head>
+<body>
+
+<div class="topbar"><div class="container"><span>📞 <a href="tel:+919586973697">+91 95869 73697</a> &nbsp;|&nbsp; ✉️ <a href="mailto:theworldmaster88@gmail.com">theworldmaster88@gmail.com</a></span><span>✈️ Air Tickets • Tours • Hotels • Passport • Visa • Forex</span></div></div>
+<header><div class="container nav">
+  <a href="index.html"><img src="logo-cropped.jpg" alt="The World Master"></a>
+  <ul><li><a href="index.html">Home</a></li><li class="hm"><a href="index.html#packages">Packages</a></li><li><a href="index.html#flights">Flights</a></li><li class="hm"><a href="visa.html">Visa</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+</div></header>
+
+<section class="hero"><div class="container"><h1>China &amp; Hong Kong Exhibitions</h1><p>Pick your fair. We arrange visa, flights and hotel.</p></div></section>
+
+<main class="container">
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search expo or product…" aria-label="Search">
+    <select id="cat" aria-label="Industry"><option value="">All industries</option></select>
+    <select id="city" aria-label="City"><option value="">All cities</option></select>
+  </div>
+  <div class="months" id="months"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Dates can change. Please confirm with our team before booking flights or hotel.</p>
+</main>
+
+<dialog id="dlg"><button class="x" type="button" aria-label="Close">✕</button><img id="dimg" alt=""><a class="btn" id="dwa" target="_blank" rel="noopener">Register on WhatsApp</a></dialog>
+
+<footer>
+  <div class="container f">
+    <div><img src="logo-cropped.jpg" alt="The World Master"><p>Life is journey, not a destination.</p></div>
+    <div><h4>Contact</h4><p>📞 <a href="tel:+919586973697">+91 95869 73697</a><br>✉️ <a href="mailto:theworldmaster88@gmail.com">theworldmaster88@gmail.com</a><br>📍 228, 2nd Floor, Royal Square, Nr. Indian Petrol Pump, VIP Circle, Surat – 394105</p></div>
+  </div>
+  <div class="copy">© 2026 The World Master®. All rights reserved.</div>
+</footer>
+<a class="wa" href="https://wa.me/919586973697" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9a12.8 12.8 0 0 0 5.7 1.4c7 0 12.7-5.700 12.700-12.900S23 3 16 3zm0 23.300a10.600 10.600 0 0 1-5.400-1.500l-.4-.2-4.300 1.100 1.200-4.200-.3-.4a10.500 10.500 0 1 1 9.200 5.200zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.2-.7.1a8.700 8.700 0 0 1-4.300-3.800c-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.5l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.4 3.700 3.700 0 0 0-1.100 2.700c0 1.600 1.200 3.100 1.300 3.300s2.300 3.600 5.700 5c2.100.9 2.900 1 4 .8.6-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500l-.7-.3z"/></svg></a>
+
+<script src="data/expo-list.js"></script>
+<script>
+(function(){
+ const $=x=>document.getElementById(x),day=d=>new Date(d+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
+ const esc=s=>s.replace(/&/g,'&amp;');
+ const f=(d,o)=>day(d).toLocaleDateString('en-GB',o);
+ const dates=(s,e)=>(s.slice(0,7)===e.slice(0,7)?f(s,{day:'numeric'}):f(s,{day:'numeric',month:'short'}))+' – '+f(e,{day:'numeric',month:'short',year:'numeric'});
+ const L=EXPOLIST.filter(x=>day(x[3])>=now);
+ const wa=x=>'https://wa.me/919586973697?text='+encodeURIComponent('Hi The World Master, I want to visit '+x[1]+' ('+dates(x[2],x[3])+', '+x[4]+'). Please share visa, flight and hotel details.');
+ const pad=n=>String(n).padStart(2,'0');
+ [...new Set(L.map(x=>x[5]))].sort().forEach(v=>$('cat').add(new Option(v,v)));
+ [...new Set(L.map(x=>x[4]))].sort().forEach(v=>$('city').add(new Option(v,v)));
+ let month='';
+ $('months').innerHTML='<button type="button" class="on" data-m="">All months</button>'+[...new Set(L.map(x=>x[2].slice(0,7)))].map(m=>'<button type="button" data-m="'+m+'">'+f(m+'-01',{month:'short',year:'numeric'})+'</button>').join('');
+ function draw(){
+  const q=$('q').value.trim().toLowerCase(),c=$('cat').value,t=$('city').value;
+  const r=L.filter(x=>(!month||x[2].slice(0,7)===month)&&(!c||x[5]===c)&&(!t||x[4]===t)&&(!q||(x[1]+' '+x[4]+' '+x[5]).toLowerCase().includes(q)));
+  $('count').textContent=r.length+' exhibition'+(r.length===1?'':'s');
+  $('grid').innerHTML=r.length?r.map(x=>{const n=Math.round((day(x[2])-now)/864e5);
+   return '<article class="card"><button type="button" class="ph" data-n="'+x[0]+'" aria-label="View poster: '+esc(x[1])+'"><img src="expo/t/'+pad(x[0])+'.webp" alt="'+esc(x[1])+'" loading="lazy" width="420" height="500"><span class="st'+(n<=0?' now':'')+'">'+(n<=0?'On now':n===1?'Tomorrow':'In '+n+' days')+'</span></button><div class="bd"><h2>'+esc(x[1])+'</h2><b>'+dates(x[2],x[3])+'</b><small>📍 '+x[4]+' • '+esc(x[5])+'</small><a class="btn" target="_blank" rel="noopener" href="'+wa(x)+'">Register</a></div></article>'}).join(''):'<p class="none">No exhibition found.</p>';
+ }
+ $('months').onclick=e=>{if(e.target.dataset.m===undefined)return;month=e.target.dataset.m;[...$('months').children].forEach(b=>b.classList.toggle('on',b===e.target));draw()};
+ $('q').oninput=$('cat').onchange=$('city').onchange=draw;
+ const dlg=$('dlg');
+ const show=n=>{const x=L.find(v=>v[0]===n);if(!x)return;$('dimg').src='expo/'+pad(n)+'.webp';$('dimg').alt=x[1];$('dwa').href=wa(x);dlg.showModal();dlg.scrollTop=0};
+ $('grid').onclick=e=>{const b=e.target.closest('.ph');if(b)show(+b.dataset.n)};
+ dlg.onclick=e=>{if(e.target===dlg||e.target.classList.contains('x'))dlg.close()};
+ draw();
+ if(location.hash)show(+location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
