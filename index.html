@@ -645,6 +645,27 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
 @media(min-width:481px) and (max-width:800px){.ap+.ap .ap-list{left:auto;right:0}}
 @media(max-width:800px){.fl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.fl-grid{grid-template-columns:1fr}.fl-sec{padding:50px 0}.fl-form{padding:18px}}
+/* exhibitions */
+.ex-sec{padding:70px 0;background:#f6f9fc}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;max-width:900px;margin:0 auto}
+.ex-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(42,63,90,.12);display:flex;flex-direction:column;transition:transform .25s}
+.ex-card:hover{transform:translateY(-4px)}
+.ex-top{background:var(--navy);color:#fff;padding:20px 22px}
+.ex-top span{font-size:.76rem;font-weight:700;color:#ffd7b0}
+.ex-top h3{font-size:1.5rem;color:#fff;margin:2px 0}
+.ex-top p{font-size:.82rem;opacity:.85;margin:0}
+.ex-top em{display:inline-block;margin-top:10px;font-style:normal;font-size:.72rem;font-weight:700;background:rgba(255,255,255,.14);border-radius:20px;padding:3px 10px}
+.ex-card ul{list-style:none;padding:4px 22px;margin:0;flex:1}
+.ex-card li{padding:14px 0;border-bottom:1px solid #eaf0f6;color:var(--navy)}
+.ex-card li:last-child{border-bottom:0}
+.ex-card li div{display:flex;justify-content:space-between;gap:10px;font-size:.95rem}
+.ex-card li strong{color:var(--orange);white-space:nowrap}
+.ex-card li small{display:block;font-size:.8rem;color:#6b7a8f;margin:4px 0 6px}
+.ex-card li i{display:inline-block;font-style:normal;font-size:.72rem;font-weight:700;background:#eef6fd;color:var(--navy);border-radius:20px;padding:3px 10px}
+.ex-card li i.now{background:#e3f7e9;color:#14803c}
+.ex-btns{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 22px 22px}
+.ex-link{font-size:.82rem;font-weight:700;color:var(--navy)}
+.ex-note{text-align:center;font-size:.8rem;color:#6b7a8f;margin-top:18px}
 .nav ul a{white-space:nowrap}
 @media(min-width:701px) and (max-width:1100px){.nav ul{gap:13px}.nav ul a{font-size:.8rem}.nav ul a.btn{padding:9px 14px}}
 @media(min-width:701px) and (max-width:860px){.nav img{height:52px}.nav ul{gap:9px}.nav ul a{font-size:.72rem}.nav ul a.btn{padding:8px 10px}}
@@ -670,6 +691,7 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
     <li><a href="#destinations">Destinations</a></li>
     <li><a href="#packages">Packages</a></li>
     <li><a href="#flights">Flights</a></li>
+    <li><a href="#exhibitions">Expo</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#visa">Visa</a></li>
     <li><a href="#why">Why Us</a></li>
@@ -859,6 +881,26 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
   const msg='Hi The World Master, I need a flight fare.\n'+f.trip.value+': '+v('from')+' → '+v('to')+'\nDeparture: '+v('dep')+(v('ret')?'\nReturn: '+v('ret'):'')+'\nPassengers: '+v('pax')+' | Class: '+v('class')+'\nName: '+v('name')+'\nMobile: '+v('tel');
   window.open('https://wa.me/919586973697?text='+encodeURIComponent(msg),'_blank','noopener');
  });
+})();
+</script>
+
+<section class="ex-sec" id="exhibitions"><div class="container">
+  <div class="head reveal"><span class="tag">Trade Fairs</span><h2 class="title">Exhibitions we take you to</h2><p>Visa, flights and hotel for your business trip, all arranged by us.</p></div>
+  <div class="ex-grid" id="exGrid"></div>
+  <p class="ex-note">Dates can change. Please confirm with our team before booking.</p>
+</div></section>
+<script src="data/exhibitions.js"></script>
+<script>
+(function(){
+ const day=d=>new Date(d+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
+ const fmt=d=>day(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+ const cards=EXPOS.map(x=>({x,live:x.phases.filter(p=>day(p[2])>=now)})).filter(c=>c.live.length).sort((a,b)=>a.live[0][1].localeCompare(b.live[0][1]));
+ document.getElementById('exGrid').innerHTML=cards.length?cards.map(({x,live})=>{
+  const msg='Hi The World Master, I want to visit '+x.name+' ('+x.edition+'), '+x.city+'. Please share visa, flight and hotel details.';
+  return '<article class="ex-card"><div class="ex-top"><span>'+x.edition+'</span><h3>'+x.name+'</h3><p>📍 '+x.venue+', '+x.city+'</p>'+(x.expected?'<em>Expected dates</em>':'')+'</div><ul>'+live.map(p=>{
+   const n=Math.round((day(p[1])-now)/864e5);
+   return '<li><div><b>'+p[0]+'</b><strong>'+fmt(p[1])+' – '+fmt(p[2])+'</strong></div><small>'+p[3]+'</small><i class="'+(n<=0?'now':'')+'">'+(n<=0?'● On now':n===1?'Starts tomorrow':'In '+n+' days')+'</i></li>'}).join('')+
+  '</ul><div class="ex-btns"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/919586973697?text='+encodeURIComponent(msg)+'">Plan my visit</a><a class="ex-link" target="_blank" rel="noopener" href="'+x.site+'">Official website ↗</a></div></article>'}).join(''):'<p class="ex-note">New exhibition dates coming soon.</p>';
 })();
 </script>
 
