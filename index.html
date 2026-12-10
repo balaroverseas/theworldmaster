@@ -615,6 +615,16 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
 .fl-top{background:var(--navy);color:#fff;padding:20px 26px}
 .fl-top b{display:block;font-size:1.3rem}
 .fl-top span{font-size:.88rem;color:#ffd7b0}
+.fl-top{display:flex;align-items:center;gap:16px}
+.fl-ico{position:relative;flex:none;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#f7941d);box-shadow:0 8px 20px rgba(242,106,33,.45)}
+.fl-ico:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.45);animation:flSpin 18s linear infinite}
+.fl-ico svg{position:absolute;inset:0;width:100%;height:100%}
+.fl-ico .jet{fill:#fff}
+.fl-ico .trail{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:3 7;opacity:.85;animation:flTrail 1s linear infinite}
+.fl-ico svg{animation:flBob 3s ease-in-out infinite}
+@keyframes flSpin{to{transform:rotate(360deg)}}
+@keyframes flTrail{to{stroke-dashoffset:20}}
+@keyframes flBob{50%{transform:translate(2px,-3px)}}
 .fl-form{padding:22px 26px 26px}
 .fl-type{display:flex;gap:22px;margin-bottom:16px;font-weight:700;font-size:.9rem;color:var(--navy)}
 .fl-type input{accent-color:var(--orange)}
@@ -795,7 +805,7 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
 <section class="fl-sec" id="flights"><div class="container">
   <div class="head reveal"><span class="tag">Air Tickets</span><h2 class="title">Book your flight</h2><p>Share your travel details and our team will send you the best fare on WhatsApp.</p></div>
   <div class="fl-card reveal">
-    <div class="fl-top"><b>✈️ Flight fare enquiry</b><span>Domestic &amp; international air tickets</span></div>
+    <div class="fl-top"><i class="fl-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="trail" d="M5 59C12 52 17 48 24 43"/><g class="jet" transform="translate(36 29) rotate(-38) scale(.58)"><path d="M36 0C36-5 30-6 22-6L8-4-12-36h-9L-11-3-30-2-37-14h-5L-35 0-42 14h5L-30 2-11 3-21 36h9L8 4 22 6C30 6 36 5 36 0Z"/></g></svg></i><div><b>Flight fare enquiry</b><span>Domestic &amp; international air tickets</span></div></div>
     <form class="fl-form" id="flForm">
       <div class="fl-type"><label><input type="radio" name="trip" value="One way" checked> One way</label><label><input type="radio" name="trip" value="Round trip"> Round trip</label></div>
       <div class="fl-grid">
