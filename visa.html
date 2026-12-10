@@ -319,5 +319,6 @@ function draw(){const q=$('sr').value.trim().toLowerCase();let r=VISA.filter(c=>
  $('none').style.display=r.length?'none':'block'}
 $('sr').value=new URLSearchParams(location.search).get('q')||'';$('sr').oninput=draw;$('so').onchange=draw;$('vsf').onsubmit=e=>{e.preventDefault();draw();document.getElementById('pg').scrollIntoView({behavior:'smooth'})};draw();
 </script>
+<script src="data/totop.js?v=1"></script>
 </body>
 </html>
