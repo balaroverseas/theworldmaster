@@ -16,7 +16,7 @@
   'Other':['#2a3f5a','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>']
  };
  /* industry -> picture in expo-art/ */
- const ART={'Machinery & Industrial':'machinery.jpg','Electronics & Tech':'electronics.jpg','Home & Furniture':'home.jpg','Fashion & Textile':'fashion.jpg','Jewellery':'jewellery.jpg','Food & Hospitality':'food.jpg','Health & Beauty':'health.jpg','Auto & Transport':'auto.jpg','Printing & Packaging':'packaging.jpg','Gifts, Toys & Stationery':'gifts.svg','Building & Environment':'building.jpg','Other':'other.jpg'};
+ const ART={'Machinery & Industrial':'machinery.jpg','Electronics & Tech':'electronics.jpg','Home & Furniture':'home.jpg','Fashion & Textile':'fashion.jpg','Jewellery':'jewellery.jpg','Food & Hospitality':'food.jpg','Health & Beauty':'health.jpg','Auto & Transport':'auto.jpg','Printing & Packaging':'packaging.jpg','Gifts, Toys & Stationery':'gifts.jpg','Building & Environment':'building.jpg','Other':'other.jpg'};
  const day=d=>new Date(d+'T00:00:00'),today=()=>{const n=new Date();n.setHours(0,0,0,0);return n};
  const f=(d,o)=>day(d).toLocaleDateString('en-GB',o);
  const esc=s=>s.replace(/&/g,'&amp;');
