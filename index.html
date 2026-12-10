@@ -610,7 +610,7 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
 @media(max-width:520px){.vz-form{flex-direction:column;border-radius:24px}.vz-sec{padding:50px 0}}
 
 /* flight enquiry */
-.fl-sec{padding:70px 0;background:#fff}
+.fl-sec{padding:70px 0;background:#fff;position:relative;z-index:5;overflow:visible}
 .fl-card{max-width:860px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(42,63,90,.18);background:#fff}
 .fl-top{background:var(--navy);color:#fff;padding:20px 26px}
 .fl-top b{display:block;font-size:1.3rem}
@@ -623,6 +623,16 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
 .fl-grid input,.fl-grid select{width:100%;box-sizing:border-box;height:44px;padding:0 12px;border:1.5px solid #dbe6f1;border-radius:10px;font:inherit;font-size:.92rem;color:var(--navy);background:#fff;outline:0}
 .fl-grid input:focus,.fl-grid select:focus{border-color:var(--orange)}
 .fl-form .btn{width:100%;margin-top:18px}
+.fl-card.reveal{overflow:visible}
+.fl-top{border-radius:22px 22px 0 0}
+.ap{position:relative}
+.ap-list{position:absolute;z-index:30;left:0;top:100%;margin:4px 0 0;padding:6px 0;list-style:none;width:max(100%,260px);max-height:280px;overflow-y:auto;background:#fff;border:1.5px solid #dbe6f1;border-radius:12px;box-shadow:0 16px 34px rgba(42,63,90,.2)}
+.ap-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;color:var(--navy);font-size:.88rem;font-weight:600;line-height:1.3}
+.ap-list li small{display:block;font-weight:400;font-size:.74rem;color:#6b7a8f}
+.ap-list li b{color:var(--orange);font-size:.82rem}
+.ap-list li.on,.ap-list li:hover{background:#fff3e9}
+.ap-list li.none{cursor:default;font-weight:400}
+@media(min-width:481px) and (max-width:800px){.ap+.ap .ap-list{left:auto;right:0}}
 @media(max-width:800px){.fl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.fl-grid{grid-template-columns:1fr}.fl-sec{padding:50px 0}.fl-form{padding:18px}}
 .nav ul a{white-space:nowrap}
@@ -789,8 +799,8 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
     <form class="fl-form" id="flForm">
       <div class="fl-type"><label><input type="radio" name="trip" value="One way" checked> One way</label><label><input type="radio" name="trip" value="Round trip"> Round trip</label></div>
       <div class="fl-grid">
-        <div><label for="fl-from">From</label><input id="fl-from" value="Surat (STV)" required></div>
-        <div><label for="fl-to">To</label><input id="fl-to" placeholder="Dubai (DXB)" required></div>
+        <div class="ap"><label for="fl-from">From</label><input id="fl-from" value="Surat (STV)" placeholder="City or code" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ap-from" required><ul class="ap-list" id="ap-from" role="listbox" hidden></ul></div>
+        <div class="ap"><label for="fl-to">To</label><input id="fl-to" placeholder="City or code" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ap-to" required><ul class="ap-list" id="ap-to" role="listbox" hidden></ul></div>
         <div><label for="fl-dep">Departure</label><input id="fl-dep" type="date" required></div>
         <div><label for="fl-ret">Return</label><input id="fl-ret" type="date" disabled></div>
         <div><label for="fl-pax">Passengers</label><select id="fl-pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select></div>
@@ -802,6 +812,32 @@ background:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?aut
     </form>
   </div>
 </div></section>
+<script src="data/airports.js"></script>
+<script>
+/* searchable airport dropdown for From / To; free typing still allowed */
+['from','to'].forEach(k=>{
+ const inp=document.getElementById('fl-'+k),box=document.getElementById('ap-'+k);let hits=[],on=-1;
+ const close=()=>{box.hidden=true;inp.setAttribute('aria-expanded','false');on=-1};
+ const open=q=>{q=q.trim().toLowerCase();
+  const rank=a=>a.code.toLowerCase()===q?0:a.city.toLowerCase().startsWith(q)?1:a.code.toLowerCase().startsWith(q)?2:a.country.toLowerCase().startsWith(q)?3:(a.city+' '+a.country).toLowerCase().includes(q)?4:9;
+  hits=q?AIRPORTS.map(a=>[rank(a),a]).filter(x=>x[0]<9).sort((x,y)=>x[0]-y[0]).map(x=>x[1]):AIRPORTS;
+  box.innerHTML=hits.length?hits.map((a,i)=>'<li role="option" data-i="'+i+'"><span>'+a.city+'<small>'+a.country+'</small></span><b>'+a.code+'</b></li>').join(''):'<li class="none">Not in list – type city name</li>';
+  box.hidden=false;box.scrollTop=0;on=-1;inp.setAttribute('aria-expanded','true')};
+ const pick=a=>{inp.value=a.city+' ('+a.code+')';close()};
+ inp.addEventListener('focus',()=>{inp.select();open('')});
+ inp.addEventListener('click',()=>{if(box.hidden)open('')});
+ inp.addEventListener('input',()=>open(inp.value));
+ inp.addEventListener('blur',close);
+ box.addEventListener('mousedown',e=>e.preventDefault());
+ box.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)pick(hits[li.dataset.i])});
+ inp.addEventListener('keydown',e=>{
+  if(e.key==='Escape')return close();
+  if(box.hidden||!hits.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();on=(on+(e.key==='ArrowDown'?1:on<0?0:-1)+hits.length)%hits.length;[...box.children].forEach((li,i)=>li.classList.toggle('on',i===on));box.children[on].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&(on>=0||inp.value.trim())){e.preventDefault();pick(hits[Math.max(on,0)])}
+ });
+});
+</script>
 <script>
 (function(){
  const f=document.getElementById('flForm'),v=id=>document.getElementById('fl-'+id).value.trim();
