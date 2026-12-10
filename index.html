@@ -985,15 +985,15 @@ form>*,.row2>*,aside,.enq-wrap>*,.layout>*{min-width:0}
       <li><span>📱</span>Instagram & Facebook: theworldmaster8</li>
     </ul>
   </div>
-  <form class="enq reveal" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.reset()">
-    <input required placeholder="Your Name">
-    <input required type="tel" placeholder="Phone Number">
-    <input class="full" type="email" placeholder="Email Address">
-    <select id="c-dest"><option>Bali</option><option>Dubai</option><option>Maldives</option><option>Thailand</option><option>Switzerland</option><option>Paris</option><option>Singapore</option><option>Japan</option><option>Kerala</option><option>Goa</option><option>Other</option></select>
-    <input type="date">
-    <textarea class="full" placeholder="Tell us about your trip (travellers, budget, preferences)…"></textarea>
+  <form class="enq reveal" data-send="Website enquiry">
+    <input required name="Name" placeholder="Your Name">
+    <input required name="Phone" type="tel" placeholder="Phone Number">
+    <input class="full" name="Email" type="email" placeholder="Email Address">
+    <select id="c-dest" name="Destination"><option>Bali</option><option>Dubai</option><option>Maldives</option><option>Thailand</option><option>Switzerland</option><option>Paris</option><option>Singapore</option><option>Japan</option><option>Kerala</option><option>Goa</option><option>Other</option></select>
+    <input name="Travel date" type="date">
+    <textarea name="Message" class="full" placeholder="Tell us about your trip (travellers, budget, preferences)…"></textarea>
     <button class="btn btn-primary full" type="submit">Send Enquiry</button>
-    <div class="ok">✅ Thank you! (Demo form – our team will contact you shortly.)</div>
+    <div class="ok">✅ Thank you! Our team will contact you shortly.</div>
   </form>
 </div></section>
 
@@ -1160,5 +1160,6 @@ document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>d
  }).catch(()=>{$('fxLive').textContent='Rates unavailable';$('fxLive').style.cssText='color:#9a6a00;background:#fff6e0';$('fxTime').textContent='Please WhatsApp us for today\'s rate'});
 })();
 </script>
+<script src="data/forms.js"></script>
 </body>
 </html>

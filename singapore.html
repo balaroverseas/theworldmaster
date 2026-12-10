@@ -357,17 +357,17 @@ form>*,.row2>*,aside,.enq-wrap>*,.layout>*{min-width:0}
     <button class="dl" type="button" onclick="window.print()">⬇ Download Itinerary</button>
     <h3>Want to go for a memorable holiday?</h3>
     <p class="sub">Share your details and get the best Singapore deal</p>
-    <form id="f" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.querySelector('button[type=submit]').disabled=true">
-      <div><label>Destination</label><input value="Singapore – 5D / 4N" readonly></div>
-      <div><label>Your name</label><input required placeholder="Full name"></div>
+    <form id="f" data-send="Package enquiry">
+      <div><label>Destination</label><input name="For" value="Singapore – 5D / 4N" readonly></div>
+      <div><label>Your name</label><input name="Name" required placeholder="Full name"></div>
       <div class="row2">
-        <div><label>Phone</label><input required type="tel" placeholder="Mobile number"></div>
-        <div><label>Travellers</label><select><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+        <div><label>Phone</label><input name="Phone" required type="tel" placeholder="Mobile number"></div>
+        <div><label>Travellers</label><select name="Travellers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div>
       </div>
-      <div><label>City of departure</label><input required placeholder="e.g. Surat"></div>
-      <div><label>Date of departure</label><input required type="date"></div>
+      <div><label>City of departure</label><input name="City" required placeholder="e.g. Surat"></div>
+      <div><label>Date of departure</label><input name="Date" required type="date"></div>
       <button class="btn btn-primary" type="submit">Get Best Deal</button>
-      <div class="ok">✅ Thank you! (Demo form – our team will call you shortly.)</div>
+      <div class="ok">✅ Thank you! Our team will contact you shortly.</div>
       <div class="or">— or —</div>
       <a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/919586973697?text=Hi%20The%20World%20Master%2C%20I%20want%20details%20for%20the%20Amazing%20Singapore%205D%2F4N%20package."><svg viewBox="0 0 32 32"><path d="M16.04 3C8.84 3 3 8.8 3 15.95c0 2.28.6 4.5 1.74 6.46L3 29l6.77-1.7a13.1 13.1 0 0 0 6.27 1.6C23.2 28.9 29 23.1 29 15.95 29 8.8 23.2 3 16.04 3Zm0 23.7c-1.95 0-3.86-.52-5.53-1.5l-.4-.23-4.02 1 1.07-3.9-.26-.4a10.6 10.6 0 0 1-1.63-5.7c0-5.86 4.8-10.63 10.7-10.63 5.9 0 10.7 4.77 10.7 10.63s-4.8 10.73-10.63 10.73Zm5.9-7.97c-.32-.16-1.9-.93-2.2-1.04-.3-.1-.5-.16-.72.16-.22.32-.83 1.04-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.58-1.6-.95-.84-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.09-1.12 2.66s1.15 3.08 1.3 3.3c.16.21 2.25 3.43 5.45 4.81.76.33 1.35.52 1.82.67.76.24 1.46.2 2.01.12.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37Z"/></svg>Chat on WhatsApp</a>
     </form>
@@ -405,5 +405,6 @@ document.querySelectorAll('#gallery .g').forEach(g=>g.addEventListener('click',(
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 </script>
+<script src="data/forms.js"></script>
 </body>
 </html>
