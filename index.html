@@ -907,6 +907,7 @@ form>*,.row2>*,aside,.enq-wrap>*,.layout>*{min-width:0}
 </div></section>
 <script src="data/expo-list.js"></script>
 <script src="data/expo-card.js"></script>
+<script src="data/expo-form.js"></script>
 <script>
 (function(){
  const L=EXPO.upcoming();
@@ -921,11 +922,10 @@ form>*,.row2>*,aside,.enq-wrap>*,.layout>*{min-width:0}
  const fmt=d=>day(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
  const cards=EXPOS.map(x=>({x,live:x.phases.filter(p=>day(p[2])>=now)})).filter(c=>c.live.length).sort((a,b)=>a.live[0][1].localeCompare(b.live[0][1]));
  document.getElementById('exGrid').innerHTML=cards.length?cards.map(({x,live})=>{
-  const msg='Hi The World Master, I want to visit '+x.name+' ('+x.edition+'), '+x.city+'. Please share visa, flight and hotel details.';
   return '<article class="ex-card"><div class="ex-top"><span>'+x.edition+'</span><h3>'+x.name+'</h3><p>📍 '+x.venue+', '+x.city+'</p>'+(x.expected?'<em>Expected dates</em>':'')+'</div><ul>'+live.map(p=>{
    const n=Math.round((day(p[1])-now)/864e5);
    return '<li><div><b>'+p[0]+'</b><strong>'+fmt(p[1])+' – '+fmt(p[2])+'</strong></div><small>'+p[3]+'</small><i class="'+(n<=0?'now':'')+'">'+(n<=0?'● On now':n===1?'Starts tomorrow':'In '+n+' days')+'</i></li>'}).join('')+
-  '</ul><div class="ex-btns"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/919586973697?text='+encodeURIComponent(msg)+'">Plan my visit</a><a class="ex-link" target="_blank" rel="noopener" href="'+x.site+'">Official website ↗</a></div></article>'}).join(''):'<p class="ex-note">New exhibition dates coming soon.</p>';
+  '</ul><div class="ex-btns"><button type="button" class="btn btn-primary" data-expo="'+x.name+' ('+x.edition+', '+x.city+')">Register</button><a class="ex-link" target="_blank" rel="noopener" href="'+x.site+'">Official website ↗</a></div></article>'}).join(''):'<p class="ex-note">New exhibition dates coming soon.</p>';
 })();
 </script>
 
